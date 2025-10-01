@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pencatatan Keuangan Rani</title>
+
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>📒 Pencatatan Keuangan Rani</h1>
+
+      <!-- 🧾 Form Input -->
+      <form id="formTransaksi">
+        <select id="jenis" name="jenis" required>
+          <option value="">Pilih Jenis</option>
+          <option value="pemasukan">Pemasukan</option>
+          <option value="pengeluaran">Pengeluaran</option>
+        </select>
+
+        <select id="kategori" name="kategori" required>
+          <option value="">Pilih Kategori</option>
+          <optgroup label="Pemasukan">
+            <option value="Timi">Timi</option>
+            <option value="Orang Lain">Orang Lain</option>
+            <option value="Sisa Uang">Sisa Uang</option>
+          </optgroup>
+          <optgroup label="Pengeluaran">
+            <option value="Obat">Obat</option>
+            <option value="Puskesmas/RS">Puskesmas/RS</option>
+            <option value="ShopeeFood">ShopeeFood</option>
+            <option value="Gojek/Grab">Gojek/Grab</option>
+            <option value="Ikan">Ikan</option>
+            <option value="Ayam">Ayam</option>
+          </optgroup>
+        </select>
+
+        <select id="metode" name="metode" required>
+          <option value="">Metode Pembayaran</option>
+          <option value="Tunai">Tunai</option>
+          <option value="Transfer">Transfer Bank</option>
+          <option value="E-Wallet">E-Wallet (OVO, DANA, GoPay, dll)</option>
+        </select>
+
+        <input type="text" id="nominal" name="nominal" placeholder="Nominal (Rp)" required />
+        <input type="date" id="tanggal" name="tanggal" required />
+        <textarea id="catatan" name="catatan" placeholder="Catatan tambahan..."></textarea>
+        <button type="submit">Tambah Transaksi</button>
+      </form>
+
+      <!-- 💰 Summary -->
+      <div class="summary">
+        <div>
+          <h3>Total Pemasukan</h3>
+          <p id="totalPemasukan">Rp 0</p>
+        </div>
+        <div>
+          <h3>Total Pengeluaran</h3>
+          <p id="totalPengeluaran">Rp 0</p>
+        </div>
+        <div>
+          <h3>Saldo Saat Ini</h3>
+          <p id="saldo">Rp 0</p>
+        </div>
+      </div>
+
+      <!-- 📊 Chart -->
+      <h2>📊 Statistik Keuangan</h2>
+      <div class="chart-container">
+        <div class="chart-box">
+          <h4>Persentase Kategori</h4>
+          <div class="chart-wrapper">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h4>Tren Nominal per Kategori</h4>
+          <div class="chart-wrapper">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📅 Tabel Riwayat -->
+      <h2>📅 Riwayat Transaksi</h2>
+      <div class="table-container">
+        <table id="tabelData">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Kategori</th>
+              <th>Nominal</th>
+              <th>Metode</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- 📆 Rangkuman Bulanan -->
+      <h2>📆 Rangkuman Bulanan</h2>
+      <div class="summary" id="summaryBulanan">
+        <div>
+          <h3>Pemasukan Bulan Ini</h3>
+          <p id="pemasukanBulanIni">Rp 0</p>
+        </div>
+        <div>
+          <h3>Pengeluaran Bulan Ini</h3>
+          <p id="pengeluaranBulanIni">Rp 0</p>
+        </div>
+        <div>
+          <h3>Saldo Akhir Bulan Ini</h3>
+          <p id="saldoBulanIni">Rp 0</p>
+        </div>
+      </div>
+
+      <!-- 🔍 Filter -->
+      <div class="filter-bulan" style="margin-bottom: 10px;">
+        <label for="filterBulan">Pilih Bulan: </label>
+        <select id="filterBulan"></select>
+
+        <label for="filterTahun">Pilih Tahun: </label>
+        <select id="filterTahun"></select>
+      </div>
+
+      <!-- 📤 Export -->
+      <button id="btnExport">📤 Unduh Laporan Bulanan (CSV)</button>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>

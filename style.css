@@ -1,0 +1,307 @@
+/* 🌸 Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* 🌟 Container Utama */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Judul Utama */
+h1 {
+  text-align: center;
+  color: #4b7bec;
+  margin-bottom: 20px;
+}
+
+/* 🧾 Form Input */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+form select,
+form input,
+form textarea {
+  flex: 1 1 30%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f8f9fd;
+  transition: 0.3s ease;
+}
+
+form select:focus,
+form input:focus,
+form textarea:focus {
+  border-color: #4b7bec;
+  background: #fff;
+  outline: none;
+}
+
+textarea {
+  flex: 1 1 100%;
+  min-height: 60px;
+  resize: none;
+}
+
+form button {
+  flex: 1 1 100%;
+  padding: 12px;
+  background: #4b7bec;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+form button:hover {
+  background: #3867d6;
+}
+
+/* 📊 Summary */
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.summary div {
+  flex: 1 1 30%;
+  background: #f1f3f9;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.summary h3 {
+  margin-bottom: 8px;
+  color: #3867d6;
+}
+
+.summary p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 📈 Chart Section */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.chart-box {
+  background: #f9f9ff;
+  border-radius: 12px;
+  padding: 15px;
+  width: 320px; /* kotak lebih kecil */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.chart-box h4 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.chart-wrapper {
+  width: 260px;  /* ukuran chart */
+  height: 260px; /* ukuran chart */
+  margin: 0 auto;
+  position: relative;
+}
+
+.chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 📅 Table Riwayat */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+thead {
+  background: #4b7bec;
+  color: #fff;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+button.hapus-btn {
+  background: #fc5c65;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+button.hapus-btn:hover {
+  background: #eb3b5a;
+}
+
+/* 📆 Filter Bulanan */
+.filter-bulan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 20px 0;
+}
+
+.filter-bulan label {
+  font-weight: 600;
+}
+
+.filter-bulan select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* 📤 Tombol Export */
+#btnExport {
+  background: #20bf6b;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#btnExport:hover {
+  background: #0fb26b;
+}
+
+/* 🦶 Footer */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* 📱 Responsif */
+@media (max-width: 768px) {
+  form select,
+  form input {
+    flex: 1 1 100%;
+  }
+
+  .chart-container {
+    flex-direction: column;
+  }
+
+  .summary {
+    flex-direction: column;
+  }
+}
+
+/* Versi lebih sederhana untuk form di mobile */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+form select,
+form input,
+form textarea,
+form button {
+  flex: 1 1 100%; /* biar full 1 baris di HP */
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#tabelData {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.chart-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.chart-box {
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .summary {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  .chart-container {
+    flex-direction: column;
+  }
+}
+
